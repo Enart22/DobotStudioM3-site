@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101820">
-  <meta name="description" content="DobotStudio M3: estación local de operación, programación y supervisión para Dobot Magician.">
+  <meta name="description" content="DobotStudio M3: aplicación local para operar, programar y supervisar un Dobot Magician.">
   <title>DobotStudio M3 — Estación local de robótica</title>
   <style>
     :root{color-scheme:dark;--bg:#101820;--panel:#17232d;--line:#2c3d49;--text:#edf5fa;--muted:#a9bac6;--cyan:#62d8c6;--blue:#8eb8ff;--warning:#ffd084}
@@ -69,7 +69,7 @@
       <section class="hero" style="border:0">
         <div class="eyebrow">Herramienta local para robótica</div>
         <h1>Programa y opera.<br><span>Con control humano.</span></h1>
-        <p class="lead">DobotStudio M3 es una estación de escritorio para controlar un Dobot Magician, editar programas Python y supervisar las operaciones desde una interfaz web local.</p>
+        <p class="lead">DobotStudio M3 es una aplicación de escritorio para controlar un Dobot Magician, editar programas en Python y supervisar las operaciones desde una interfaz web local.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/Enart22">Perfil del proyecto</a>
           <a class="button secondary" href="#capacidades">Conocer capacidades</a>
@@ -81,14 +81,14 @@
     <section id="capacidades">
       <div class="wrap">
         <h2>Una estación para el trabajo diario</h2>
-        <p class="intro">La aplicación reúne herramientas de operación y programación. Las funciones dependen de la versión del controlador, la configuración del equipo y las pruebas del usuario.</p>
+        <p class="intro">La aplicación reúne herramientas de operación y programación. La disponibilidad y el comportamiento de estas funciones pueden variar según la versión del controlador y la configuración del equipo; deben validarse en el hardware real.</p>
         <div class="grid">
-          <article class="card"><span class="tag">Operación</span><h3>Control manual</h3><p>Conexión al robot, lectura de pose, jog y controles para efectores, riel y E/S compatibles.</p></article>
-          <article class="card"><span class="tag">Programación</span><h3>Editor Python</h3><p>Edición de scripts, análisis básico del código, catálogo de comandos y registro de ejecución.</p></article>
-          <article class="card"><span class="tag">Asistencia local</span><h3>Agente de código</h3><p>Integración configurable con Ollama o LM Studio. El operador revisa el código antes de ejecutarlo.</p></article>
-          <article class="card"><span class="tag">Visualización</span><h3>Pose del robot</h3><p>Panel de estado y visualización 3D aproximada basada en telemetría; no es un gemelo digital validado.</p></article>
-          <article class="card"><span class="tag">Riel lineal</span><h3>Movimiento manual</h3><p>Permite ordenar una posición L dentro del límite de software 0–1000 mm y configurar velocidad y aceleración del riel.</p></article>
-          <article class="card"><span class="tag">Distribución</span><h3>Actualizaciones verificadas</h3><p>La aplicación puede consultar GitHub Releases y verificar el SHA-256 del instalador antes de descargarlo; la instalación es manual.</p></article>
+          <article class="card"><span class="tag">Operación</span><h3>Control manual</h3><p>Conexión al robot, lectura de posición y orientación, movimiento manual incremental y controles para herramientas, riel y entradas/salidas compatibles.</p></article>
+          <article class="card"><span class="tag">Programación</span><h3>Editor de Python</h3><p>Edición de scripts, revisión básica del código, catálogo de comandos y registro de ejecución.</p></article>
+          <article class="card"><span class="tag">Asistencia local</span><h3>Agente de código</h3><p>Conexión configurable a Ollama o LM Studio. El operador revisa el código antes de ejecutarlo.</p></article>
+          <article class="card"><span class="tag">Visualización</span><h3>Posición del robot</h3><p>Panel de estado y representación tridimensional aproximada, basada en los datos recibidos del robot; no constituye un gemelo digital validado.</p></article>
+          <article class="card"><span class="tag">Riel lineal</span><h3>Movimiento manual</h3><p>Permite indicar una posición objetivo del riel entre 0 y 1000 mm y configurar su velocidad y aceleración.</p></article>
+          <article class="card"><span class="tag">Distribución</span><h3>Actualizaciones verificadas</h3><p>La aplicación puede consultar las versiones publicadas en GitHub y verificar el SHA-256 del instalador antes de descargarlo. La instalación es manual.</p></article>
         </div>
       </div>
     </section>
@@ -97,21 +97,21 @@
       <div class="wrap two">
         <div>
           <h2>Diseñada para operación local</h2>
-          <p class="intro">La interfaz se sirve desde el propio equipo. El backend Python coordina solicitudes y el driver aislado gestiona la comunicación serial con el robot.</p>
+          <p class="intro">La interfaz se ejecuta en el propio equipo. El servidor Python coordina las solicitudes y un proceso independiente gestiona la comunicación serial con el robot.</p>
           <ul class="list">
-            <li>Interfaz web local y backend Python/Flask.</li>
-            <li>Proceso driver separado con mensajería IPC.</li>
+            <li>Interfaz web local y servidor desarrollado con Python y Flask.</li>
+            <li>Proceso independiente de comunicación con el robot, coordinado mediante IPC.</li>
             <li>Editor y estado accesibles desde el mismo equipo.</li>
-            <li>Agente opcional en endpoint compatible con OpenAI.</li>
+            <li>Agente opcional conectado a una API compatible con OpenAI.</li>
           </ul>
         </div>
         <div class="card">
           <span class="tag">Flujo de trabajo</span>
           <ol class="steps">
-            <li>Conecta el equipo y confirma estado, puerto y versión de riel.</li>
-            <li>Revisa límites y programa el movimiento con el editor.</li>
+            <li>Conecta el equipo y confirma su estado, el puerto y la versión del riel.</li>
+            <li>Comprueba los límites y configura el movimiento antes de ejecutarlo.</li>
             <li>Inspecciona código generado o modificado por el agente.</li>
-            <li>Ejecuta solo en un área controlada y supervisa el registro.</li>
+            <li>Ejecuta solo en una zona despejada y controlada, y supervisa el registro.</li>
           </ol>
         </div>
       </div>
@@ -121,11 +121,11 @@
       <div class="wrap">
         <h2>La seguridad física es prioritaria</h2>
         <p class="intro">El software ayuda a controlar y observar, pero no sustituye las protecciones físicas, los procedimientos del fabricante ni la evaluación de riesgos del puesto.</p>
-        <div class="warning"><strong>Importante:</strong> STOP/Escape es una solicitud de parada por software, no un E‑Stop certificado. No garantiza una latencia concreta ni puede interrumpir una transacción serial ya iniciada. Mantén accesible el paro físico del equipo.</div>
+        <div class="warning"><strong>Importante:</strong> STOP/Escape envía una solicitud de parada por software; no es un paro de emergencia certificado. No garantiza una latencia concreta ni puede interrumpir una transacción serial ya iniciada. Mantén accesible el paro físico del equipo.</div>
         <div class="grid" style="margin-top:16px">
           <article class="card"><h3>Antes de mover</h3><p>Despeja el espacio, confirma el montaje y empieza con velocidades conservadoras.</p></article>
           <article class="card"><h3>Antes de ejecutar</h3><p>Revisa movimientos, salidas, carga útil, límites y código completo.</p></article>
-          <article class="card"><h3>Antes de distribuir</h3><p>Valida el paquete, dependencias, configuración y compatibilidad en el hardware destino.</p></article>
+          <article class="card"><h3>Antes de distribuir</h3><p>Valida el paquete, sus dependencias y su configuración en el hardware de destino.</p></article>
         </div>
       </div>
     </section>
@@ -136,27 +136,27 @@
           <h2>Estado y alcance</h2>
           <p class="intro">La página describe el estado del proyecto, no una certificación ni una promesa de compatibilidad universal.</p>
           <ul class="list">
-            <li>Hay pruebas automatizadas para partes del backend, límites y comunicación.</li>
+            <li>Hay pruebas automatizadas para algunos componentes del servidor, los límites y la comunicación.</li>
             <li>Las funciones físicas requieren validación con cada combinación de robot, firmware y riel.</li>
-            <li>La disponibilidad de instaladores depende de que se publique un release verificable.</li>
+            <li>La disponibilidad de instaladores depende de que se publique una versión verificable.</li>
             <li>Las capacidades de visión, simulación Ghost y salvaguardas certificadas no se presentan como implementadas.</li>
           </ul>
         </div>
         <div class="card">
           <span class="tag">Requisitos generales</span>
           <ul class="list">
-            <li>Windows con Python 3 para el modo de código fuente.</li>
-            <li>Dobot Magician compatible y conexión USB/serial estable.</li>
-            <li>Red solo para consultar releases o usar un servicio de IA remoto; Ollama/LM Studio pueden ejecutarse localmente.</li>
+            <li>Windows y Python 3 para ejecutar la aplicación desde el código fuente.</li>
+            <li>Un Dobot Magician compatible y una conexión USB/serial estable.</li>
+            <li>Se requiere conexión a Internet para consultar versiones o usar un servicio de IA remoto; Ollama y LM Studio también pueden ejecutarse localmente.</li>
             <li>Permisos del sistema para acceder al puerto serial.</li>
           </ul>
-          <p>La experiencia puede variar por firmware, controlador USB y configuración del riel.</p>
+          <p>El funcionamiento puede variar según la versión del firmware, el controlador USB y la configuración del riel.</p>
         </div>
       </div>
     </section>
   </main>
   <footer>
-    <div class="wrap">DobotStudio M3 · Proyecto personal de Enart22 · Información del proyecto; no es documentación oficial de Dobot ni una certificación de seguridad.</div>
+    <div class="wrap">DobotStudio M3 · Proyecto personal de Enart22 · Sitio informativo no oficial; no es documentación de Dobot ni una certificación de seguridad.</div>
   </footer>
 </body>
 </html>

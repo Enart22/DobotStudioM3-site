@@ -1,5 +1,5 @@
-# DobotStudio M3 ? p?gina del proyecto
+# DobotStudio M3 — página del proyecto
 
-Sitio est?tico p?blico de presentaci?n, alojado con GitHub Pages. No contiene el c?digo fuente, credenciales, configuraciones de la aplicaci?n ni programas del robot.
+Sitio estático público de presentación, alojado con GitHub Pages. No contiene el código fuente, credenciales, configuraciones de la aplicación ni programas del robot.
 
-GitHub Pages debe publicarse desde la rama `main`, directorio ra?z (`/`). La p?gina est? en `index.html` y no requiere build, dependencias ni recursos externos.
+GitHub Pages debe publicarse desde la rama `main`, directorio raíz (`/`). La página está en `index.html` y no requiere compilación, dependencias ni recursos externos.
